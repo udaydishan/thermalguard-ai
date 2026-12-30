@@ -16,7 +16,6 @@ The app opens at http://localhost:8000.
 | Folder | Contents |
 |---|---|
 | [`thermalguard`](thermalguard) | The app, trained models, datasets, scripts and tests. Its [README](thermalguard/README.md) has the method, results and limits. |
-| [`original project`](original%20project) | The first version: source code, models and design notes |
 
 ## Datasets
 

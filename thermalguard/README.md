@@ -84,7 +84,7 @@ Decoded temperatures differ from the number printed on each photo by 0.15 °C (m
 ```
 
 Takes about a minute. The models in use were made this way.
-A new run writes to `models/new` and leaves them untouched. The original project's models are in
+A new run writes to `models/new` and leaves them untouched. The first version's models are in
 `models/previous`; to go back, copy its five files into `models`.
 Results on the 368 distinct images, always on images the model had not seen
 (`docs/classifier_evaluation.json`):
