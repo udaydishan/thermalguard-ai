@@ -1,0 +1,19 @@
+# Python 3.10-3.12. These are the TensorFlow and Keras versions the app was tested with.
+# They need NumPy 1, and newer Keras releases cannot save models with NumPy 1.
+tensorflow==2.16.2
+keras>=3.12,<3.13
+fastapi>=0.110
+uvicorn[standard]
+python-multipart
+jinja2
+numpy<2
+scipy
+scikit-learn
+opencv-python-headless<4.12
+Pillow
+# notebook and training script
+pandas
+matplotlib
+# tests
+pytest
+httpx

@@ -1,0 +1,35 @@
+{
+  "NL": {
+    "images": 78,
+    "body_rise_c": {
+      "median": 5.18,
+      "p95": 8.19
+    },
+    "external_rise_c": {
+      "median": 0.0,
+      "p95": 0.0
+    }
+  },
+  "ML": {
+    "images": 82,
+    "body_rise_c": {
+      "median": 12.28,
+      "p95": 13.79
+    },
+    "external_rise_c": {
+      "median": 48.21,
+      "p95": 50.53
+    }
+  },
+  "FL": {
+    "images": 112,
+    "body_rise_c": {
+      "median": 15.16,
+      "p95": 16.52
+    },
+    "external_rise_c": {
+      "median": 63.18,
+      "p95": 66.02
+    }
+  }
+}

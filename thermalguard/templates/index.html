@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1036">
+  <title>ThermalGuard AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231b1036'/%3E%3Ccircle cx='8' cy='8' r='5' fill='%238a2370'/%3E%3Ccircle cx='9' cy='8' r='3' fill='%23f47a2b'/%3E%3Ccircle cx='10' cy='8' r='1.4' fill='%23fff6cf'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <img id="picture" alt="" hidden>
+  <svg id="marks" aria-hidden="true"></svg>
+  <div id="spot" hidden><b></b></div>
+
+  <header>
+    <h1>ThermalGuard AI</h1>
+    <div class="actions">
+      <button class="quiet" id="openAsset">Add equipment</button>
+      <button class="solid" id="openUpload">New inspection</button>
+    </div>
+  </header>
+
+  <nav id="fleet" aria-label="Equipment, most urgent first"></nav>
+
+  <section id="surface" tabindex="0" aria-label="Temperature surface of the motor"></section>
+
+  <section id="readout" aria-label="Condition"></section>
+
+  <div id="controls">
+    <fieldset id="modes" class="segments"><legend class="hidden">View</legend></fieldset>
+    <button class="quiet" id="compare">Compare with an earlier photo</button>
+  </div>
+
+  <div id="scale" aria-hidden="true"><div></div></div>
+
+  <section id="film" aria-label="Photo timeline">
+    <button id="play" class="round" aria-label="Play the timeline"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playIcon" d="M6 3.5v13l11-6.5z"/></svg></button>
+    <div id="track">
+      <div id="runs"></div>
+      <canvas id="ribbon" width="1" height="160" aria-hidden="true"></canvas>
+      <div class="head" id="headA" role="slider" tabindex="0" aria-label="Earlier photo" aria-valuemin="1" hidden></div>
+      <div class="head" id="headB" role="slider" tabindex="0" aria-label="Photo shown" aria-valuemin="1"></div>
+    </div>
+    <p id="ribbonNote">Each stripe is one photo: the hottest reading from the fan end (top) to the shaft end (bottom).</p>
+  </section>
+
+  <p id="wait" role="status" hidden></p>
+  <div id="empty" hidden></div>
+</main>
+
+<section class="after" id="progression">
+  <h2>How it is changing</h2>
+  <p id="trend"></p>
+  <div id="charts"></div>
+  <details><summary>Every inspection in a table</summary><div class="scroll" id="table"></div></details>
+  <p class="fine">Scores are rules applied to measured surface temperatures. They support an inspection and do not replace one.</p>
+  <button class="link fine" id="removeAsset">Remove this equipment</button>
+</section>
+
+<dialog id="uploadDialog" aria-labelledby="uploadTitle">
+  <form id="uploadForm">
+    <h2 id="uploadTitle">New inspection</h2>
+    <label class="drop" id="drop">
+      <input type="file" name="file" id="file" accept="image/*,.bmp" required>
+      <img id="preview" alt="" hidden>
+      <span id="fileName">Choose the original FLIR photo, or drop it anywhere on the page</span>
+    </label>
+    <label>Equipment <select name="asset_id" id="uploadAsset" required></select></label>
+    <label>Load <select name="load"><option value="">Not known, estimate it</option><option value="NL">No load</option>
+      <option value="ML">Medium load</option><option value="FL">Full load</option></select></label>
+    <label>Taken at <input type="datetime-local" name="captured_at"><small>Only needed when the photo has no date.</small></label>
+    <p class="error" role="alert" hidden></p>
+    <div class="actions"><button type="button" class="quiet" data-close>Cancel</button><button class="solid" id="analyse">Analyse and save</button></div>
+  </form>
+</dialog>
+
+<dialog id="assetDialog" aria-labelledby="assetTitle">
+  <form id="assetForm">
+    <h2 id="assetTitle">Add equipment</h2>
+    <label>Name <input name="name" required maxlength="80" autocomplete="off"></label>
+    <label>Location <input name="location" maxlength="120" autocomplete="off"></label>
+    <label>How critical is it? <select name="criticality"><option value="1">1, a spare exists</option><option value="2">2</option>
+      <option value="3" selected>3, normal</option><option value="4">4</option><option value="5">5, production stops</option></select></label>
+    <label>Insulation class <select name="insulation_class"><option>A</option><option selected>B</option><option>F</option><option>H</option></select><small>Printed on the nameplate.</small></label>
+    <p class="error" role="alert" hidden></p>
+    <div class="actions"><button type="button" class="quiet" data-close>Cancel</button><button class="solid">Add equipment</button></div>
+  </form>
+</dialog>
+
+<dialog id="deleteDialog" aria-labelledby="deleteTitle">
+  <form id="deleteForm">
+    <h2 id="deleteTitle">Delete this inspection?</h2>
+    <p id="deleteText"></p>
+    <p class="error" role="alert" hidden></p>
+    <div class="actions"><button type="button" class="quiet" data-close>Keep it</button><button class="solid" id="deleteButton">Delete inspection</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="/static/stage.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

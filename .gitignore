@@ -1,0 +1,19 @@
+# Kept off GitHub: reports and presentations
+/documents/
+/original project/reports/
+/original project/presentations/
+*.ppt
+*.pptx
+# This file describes the full folder, including the reports
+/Read me first.md
+
+# Local files
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

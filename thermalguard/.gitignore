@@ -1,0 +1,11 @@
+# The datasets, saved inspections and models are part of the repository.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+*.log
+models/new/
+.DS_Store

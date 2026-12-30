@@ -1,0 +1,10 @@
+{
+  "_source": "Temperature-difference bands follow ANSI/NETA MTS Table 100.18, 'similar components under similar loading'. Values between the bands' published edges are assigned to the higher band. The table was written for electrical equipment and is a guideline, not a motor standard.",
+  "similar_component_c": {"possible": 1, "probable": 4, "major": 15},
+  "_surface": "Insulation hot-spot limit minus about 30 C, a rule of thumb for housing surface temperature. Set insulation_class per asset from its nameplate.",
+  "insulation_limit_c": {"A": 105, "B": 130, "F": 155, "H": 180},
+  "winding_to_surface_c": 30,
+  "default_insulation_class": "B",
+  "health_penalty": {"excess_c": [0, 1, 4, 15, 40, 150], "points": [0, 5, 18, 45, 60, 75]},
+  "status_bands": {"Good": 85, "Watch": 65, "Poor": 45, "Critical": 0}
+}

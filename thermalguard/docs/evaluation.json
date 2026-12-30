@@ -1,0 +1,78 @@
+{
+  "images": 488,
+  "motor_found": 476,
+  "flagged_moderate_or_worse": {
+    "HNL": {
+      "images": 42,
+      "flagged": 0,
+      "median_health": 100.0
+    },
+    "HML": {
+      "images": 41,
+      "flagged": 0,
+      "median_health": 100.0
+    },
+    "HFL": {
+      "images": 56,
+      "flagged": 0,
+      "median_health": 100.0
+    },
+    "CNL": {
+      "images": 76,
+      "flagged": 0,
+      "median_health": 100.0
+    },
+    "CML": {
+      "images": 79,
+      "flagged": 73,
+      "median_health": 49.0
+    },
+    "CFL": {
+      "images": 49,
+      "flagged": 49,
+      "median_health": 25.0
+    }
+  },
+  "load_estimate_other_motor": {
+    "train H, test C": {
+      "accuracy": 0.853,
+      "confusion_NL_ML_FL": [
+        [
+          76,
+          0,
+          0
+        ],
+        [
+          2,
+          49,
+          28
+        ],
+        [
+          0,
+          0,
+          49
+        ]
+      ]
+    },
+    "train C, test H": {
+      "accuracy": 0.632,
+      "confusion_NL_ML_FL": [
+        [
+          78,
+          0,
+          0
+        ],
+        [
+          2,
+          80,
+          0
+        ],
+        [
+          0,
+          98,
+          14
+        ]
+      ]
+    }
+  }
+}
